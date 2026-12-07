@@ -1,0 +1,26 @@
+import turtle
+import time
+import random
+side_length=random.randint(20,60)
+delay=0.8
+screen=turtle.Screen()
+pen=turtle.Turtle()
+screen.bgcolor("black")
+
+def draw_triangle():
+  pen.up()
+  pen.goto(random.randint(-200,200),random.randint(-200,200))
+  pen.down()
+  pen.color(random.randint(0,255),random.randint(0,255),random.randint(0,255))
+  pen.begin_fill()
+  for i in range(4):
+    pen.forward(side_length)
+    pen.left(120)
+  pen.end_fill()
+
+for i in range(50):
+  draw_triangle()
+  time.sleep(delay)
+  pen.clear()
+  if delay>0.15:
+    delay=delay-0.1
